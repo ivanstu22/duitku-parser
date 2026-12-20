@@ -8,14 +8,14 @@ permissions:
 jobs:
   parser:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
-      - name: Build and test the standalone parser
+      - name: Build, test and publish to a local Maven repository
         run: |
-          "$JAVA_HOME_17_X64/bin/javac" @sources.args
-          "$JAVA_HOME_17_X64/bin/jar" --create --file build/duitku-parser.jar -C build/classes . LICENSE
-          "$JAVA_HOME_17_X64/bin/java" -cp build/duitku-parser.jar test/ParserTest.java
-          "$JAVA_HOME_17_X64/bin/java" -cp build/duitku-parser.jar examples/Example.java
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          ./gradlew --no-daemon clean build publishToMavenLocal
+          java -cp build/libs/duitku-parser-v0.1.0.jar examples/Example.java

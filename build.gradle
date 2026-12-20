@@ -1,0 +1,50 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+}
+
+group = 'com.github.ivanstu22'
+version = 'v0.1.0'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+    withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 8
+}
+
+tasks.withType(Jar).configureEach {
+    from('LICENSE')
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
+// Run against the packaged JAR just as an external consumer would.
+def parserTest = tasks.register('parserTest', Exec) {
+    dependsOn jar
+    commandLine 'java', '-cp', jar.archiveFile.get().asFile, 'test/ParserTest.java'
+}
+check.dependsOn parserTest
+
+publishing {
+    publications {
+        parser(MavenPublication) {
+            from components.java
+            pom {
+                name = 'DuitKu Parser'
+                description = 'Offline Java parser for Indonesian bank and e-wallet notifications'
+                url = 'https://github.com/ivanstu22/duitku-parser'
+                licenses {
+                    license {
+                        name = 'MIT'
+                        url = 'https://opensource.org/license/mit'
+                    }
+                }
+            }
+        }
+    }
+}

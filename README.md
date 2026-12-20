@@ -2,7 +2,37 @@
 
 Read a single Indonesian bank or wallet notification as a transaction kind and a whole-rupiah amount. This Java library runs offline. It has no external dependencies and needs no Android SDK. Extracted from [DuitKu](https://github.com/ivanstu22/DuitKu) and distributed under the MIT License.
 
+## Install with Gradle
+
+Add JitPack to the repositories in `settings.gradle.kts`. Limit the repository to this module.
+
+```kotlin
+dependencyResolutionManagement {
+    repositories {
+        mavenCentral()
+        maven {
+            url = uri("https://jitpack.io")
+            content { includeModule("com.github.ivanstu22", "duitku-parser") }
+        }
+    }
+}
+```
+
+In your module's `build.gradle.kts`:
+
+```kotlin
+dependencies {
+    implementation("com.github.ivanstu22:duitku-parser:v0.1.0")
+}
+```
+
+For manual installation, use the binary JAR from [GitHub Releases](https://github.com/ivanstu22/duitku-parser/releases/tag/v0.1.0). The sources JAR is for browsing in your IDE.
+
 ## Build and try it
+
+With JDK 17 installed, run `./gradlew clean build` (Windows: `.\gradlew.bat clean build`). This runs the parser checks and writes the binary and sources JARs to `build/libs/`.
+
+### Without Gradle
 
 Run from this directory with JDK 17 on your PATH. The library targets Java 8 bytecode.
 
