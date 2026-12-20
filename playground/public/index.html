@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DuitKu Parser · Notification playground</title>
+    <meta
+      name="description"
+      content="Try Indonesian bank and wallet notification parsing in your browser. Test fictional DANA, BCA, GoPay and other alerts with the open-source Java library."
+    />
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="logo" href="./"
+          ><img src="mark.svg" width="36" height="36" alt="" />DuitKu
+          <span>Parser</span></a
+        >
+        <nav>
+          <a
+            href="https://github.com/ivanstu22/duitku-parser#install-with-gradle"
+            >Docs</a
+          ><a class="git" href="https://github.com/ivanstu22/duitku-parser"
+            >GitHub ↗</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div class="eyebrow"><i></i> INTERACTIVE PLAYGROUND</div>
+        <h1>From notification to <em>data.</em></h1>
+        <p>
+          Try an Indonesian bank or wallet alert. See what the Java parser reads
+          from it.
+        </p>
+      </div>
+      <section class="workspace">
+        <form id="input">
+          <div class="row">
+            <h2>Notification</h2>
+            <button type="button" id="reset">↺ Reset</button>
+          </div>
+          <label for="provider">Provider</label
+          ><select id="provider"></select>
+          <div class="row">
+            <label for="message">Notification text</label
+            ><small id="count"></small>
+          </div>
+          <textarea
+            id="message"
+            rows="3"
+            maxlength="2048"
+            autocomplete="off"
+            spellcheck="false"
+            aria-describedby="privacy"
+          ></textarea>
+          <div id="samples" aria-label="Examples">
+            <button type="button" data-case="0">Payment</button
+            ><button type="button" data-case="1">Pending</button
+            ><button type="button" data-case="2">Two amounts</button>
+          </div>
+          <button id="parse">Parse notification <span>→</span></button>
+          <p id="privacy">
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+            >
+              <rect x="4" y="8" width="12" height="10" rx="2" />
+              <path d="M6 8V6a4 4 0 0 1 8 0v2M10 12v3" /></svg
+            >Runs in your browser. Use fictional data only.
+          </p>
+        </form>
+        <article>
+          <div class="row">
+            <h2>Parser output</h2>
+            <button id="copy">Copy JSON</button>
+          </div>
+          <div aria-live="polite">
+            <div id="status">Loading engine…</div>
+            <div id="amount">—</div>
+            <p id="explain"></p>
+          </div>
+          <div class="tabs">
+            <button aria-pressed="true">JSON</button
+            ><button aria-pressed="false">Java</button
+            ><button aria-pressed="false">Kotlin</button>
+          </div>
+          <pre><code id="code"></code></pre>
+        </article>
+      </section>
+      <footer>
+        <span>8 providers · Java 8+ · MIT</span
+        ><a
+          href="https://github.com/ivanstu22/duitku-parser#install-with-gradle"
+          >Install with Gradle ↗</a
+        >
+      </footer>
+    </main>
+  </body>
+</html>

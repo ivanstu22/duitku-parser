@@ -8,9 +8,17 @@ public class ParserTest {
     private static void check(String pkg, String text, Kind kind, long amount) {
         NotificationParser.Result r = NotificationParser.parse(pkg, text);
         count++;
+        if (Boolean.getBoolean("duitku.parity")) {
+            System.out.println(encode(pkg) + "|" + encode(text) + "|" + r.kind() + ":" + r.amountIdr());
+        }
         if (r.kind() != kind || r.amountIdr() != amount)
             throw new AssertionError("Case " + count + ": expected " + kind + " / " + amount
                 + ", got " + r.kind() + " / " + r.amountIdr());
+    }
+
+    private static String encode(String value) {
+        return value == null ? "-" : java.util.Base64.getEncoder()
+            .encodeToString(value.getBytes(java.nio.charset.StandardCharsets.UTF_8));
     }
 
     public static void main(String[] args) {

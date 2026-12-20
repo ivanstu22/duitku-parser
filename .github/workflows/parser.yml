@@ -19,3 +19,9 @@ jobs:
           export PATH="$JAVA_HOME/bin:$PATH"
           ./gradlew --no-daemon clean build publishToMavenLocal
           java -cp build/libs/duitku-parser-v0.1.0.jar examples/Example.java
+      - name: Compare browser engine with Java
+        run: |
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          ./gradlew -p playground site
+          node playground/parity.cjs

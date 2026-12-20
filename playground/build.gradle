@@ -1,0 +1,23 @@
+plugins { id 'java' }
+repositories { mavenCentral() }
+configurations { compiler }
+dependencies {
+    implementation 'org.teavm:teavm-jso:0.14.1'
+    compiler 'org.teavm:teavm-cli:0.14.1'
+    compiler 'org.teavm:teavm-classlib:0.14.1'
+}
+sourceSets.main.java.srcDir '../src/main/java'
+compileJava.options.encoding = 'UTF-8'
+tasks.register('compileWeb', JavaExec) {
+    dependsOn classes
+    classpath = configurations.compiler + sourceSets.main.runtimeClasspath
+    mainClass = 'org.teavm.cli.TeaVMRunner'
+    args '-d', 'build/engine', '-f', 'engine.js', 'Bridge'
+}
+tasks.register('site', Sync) {
+    dependsOn compileWeb
+    from 'public'
+    from('build/engine') { include 'engine.js' }
+    from '../LICENSE'
+    into 'build/site'
+}

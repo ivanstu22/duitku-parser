@@ -83,7 +83,8 @@ final class Parser {
         Matcher m=amount.matcher(t);
         if(!m.find())return new Result(UNRESOLVED,0);
         String a=m.group(1);
-        if(m.find() || !a.matches("(?:\\d{1,12}|\\d{1,3}(?:\\.\\d{3}){1,3}|\\d{1,3}(?:,\\d{3}){1,3})(?:[.,]00)?"))return new Result(UNRESOLVED,0);
+        // Explicit optional groups avoid a bounded-repeat mismatch in TeaVM 0.14.1.
+        if(m.find() || !a.matches("(?:\\d{1,12}|\\d{1,3}\\.\\d{3}(?:\\.\\d{3})?(?:\\.\\d{3})?|\\d{1,3},\\d{3}(?:,\\d{3})?(?:,\\d{3})?)(?:[.,]00)?"))return new Result(UNRESOLVED,0);
         a=a.replaceFirst("[.,]00$","").replace(".","").replace(",","");
         long n=Long.parseLong(a);
         if(n==0)return new Result(UNRESOLVED,0);

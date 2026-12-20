@@ -1,6 +1,59 @@
 # DuitKu Parser
 
-Read a single Indonesian bank or wallet notification as a transaction kind and a whole-rupiah amount. This Java library runs offline. It has no external dependencies and needs no Android SDK. Extracted from [DuitKu](https://github.com/ivanstu22/DuitKu) and distributed under the MIT License.
+[![Parser tests](https://github.com/ivanstu22/duitku-parser/actions/workflows/parser.yml/badge.svg)](https://github.com/ivanstu22/duitku-parser/actions/workflows/parser.yml)
+[![Release](https://img.shields.io/github/v/release/ivanstu22/duitku-parser)](https://github.com/ivanstu22/duitku-parser/releases/latest)
+![Java 8+](https://img.shields.io/badge/Java-8%2B-007c69)
+[![MIT](https://img.shields.io/badge/license-MIT-007c69)](LICENSE)
+
+Turn an Indonesian payment notification into a transaction kind and an amount in rupiah. The Java library runs offline with no external dependencies or Android SDK. Extracted from [DuitKu](https://github.com/ivanstu22/DuitKu).
+
+**[Try the playground](https://duitku-parser.pages.dev/)** · [Install with Gradle](#install-with-gradle) · [Download JAR](https://github.com/ivanstu22/duitku-parser/releases/latest) · [Supported formats](#input)
+
+## Try three DANA alerts
+
+The same number appears in each message. Only the first one is a candidate expense.
+
+| Fictional notification from `id.dana` | `kind()` | `amountIdr()` |
+| --- | --- | ---: |
+| Pembayaran berhasil Rp75.000 | `EXPENSE` | 75000 |
+| Pembayaran pending Rp75.000 | `IGNORED` | 0 |
+| Pembayaran berhasil Rp75.000 Saldo Rp88.000 | `UNRESOLVED` | 0 |
+
+```mermaid
+flowchart LR
+    A[Package name + text] --> B[NotificationParser.parse]
+    B --> C[Kind + amountIdr]
+    C --> D[Your app reviews and reconciles]
+```
+
+### Kotlin
+
+```kotlin
+import id.duitku.lab.NotificationParser
+
+fun example() {
+    val result = NotificationParser.parse("id.dana", "Pembayaran berhasil Rp75.000")
+    println(result.kind())      // EXPENSE
+    println(result.amountIdr()) // 75000
+}
+```
+
+### Java
+
+```java
+import id.duitku.lab.NotificationParser;
+
+class Example {
+    public static void main(String[] args) {
+        NotificationParser.Result result =
+            NotificationParser.parse("id.dana", "Pembayaran berhasil Rp75.000");
+        System.out.println(result.kind() + " " + result.amountIdr());
+    }
+}
+```
+
+[The browser demo](playground/README.md) compiles the Java sources on main with TeaVM. It processes examples locally and can differ from a tagged release. Use fictional data only.
+
 
 ## Install with Gradle
 
@@ -45,17 +98,6 @@ java -cp build/duitku-parser.jar examples/Example.java
 
 The example prints `EXPENSE 12345`. The tests use fictional inputs. To consume the JAR, add it to your classpath or copy it into your module's `libs/` directory and add `implementation(files("libs/duitku-parser.jar"))` to your Gradle dependencies.
 
-```java
-import id.duitku.lab.NotificationParser;
-
-// Inside your method
-NotificationParser.Result result = NotificationParser.parse(
-    "id.dana", "Pembayaran berhasil Rp12.345");
-if (result.kind() == NotificationParser.Kind.EXPENSE) {
-    long rupiah = result.amountIdr();
-}
-```
-
 ## Input
 
 Pass the originating Android package name and one combined title/body string. Use the package from the OS. The parser cannot authenticate the sender or verify settlement. Treat every result as a suggestion. Never log real notifications or include them in bug reports.
@@ -88,6 +130,8 @@ Coverage depends on wording. Grab requires locally paired card information and G
 | `UNSUPPORTED` | Missing or unsupported package. |
 
 ## Contribute
+
+Found a format we missed? [Open an issue](https://github.com/ivanstu22/duitku-parser/issues/new) in English or Bahasa Indonesia. Include the provider, an invented message and your expected kind and amount. Never post a real notification, screenshot, account number or verification code.
 
 Add a synthetic case to [ParserTest.java](test/ParserTest.java) and a similar case that must be ignored or reviewed. Keep any changes in the shared rules under [src/main/java](src/main/java/id/duitku/lab/). Rebuild the JAR before testing.
 
