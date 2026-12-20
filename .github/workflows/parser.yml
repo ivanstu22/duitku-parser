@@ -1,0 +1,21 @@
+name: Parser tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  parser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Build and test the standalone parser
+        run: |
+          "$JAVA_HOME_17_X64/bin/javac" @sources.args
+          "$JAVA_HOME_17_X64/bin/jar" --create --file build/duitku-parser.jar -C build/classes . LICENSE
+          "$JAVA_HOME_17_X64/bin/java" -cp build/duitku-parser.jar test/ParserTest.java
+          "$JAVA_HOME_17_X64/bin/java" -cp build/duitku-parser.jar examples/Example.java

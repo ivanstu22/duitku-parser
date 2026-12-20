@@ -1,0 +1,6 @@
+--release 8
+-encoding UTF-8
+-d build/classes
+src/main/java/id/duitku/lab/NotificationParser.java
+src/main/java/id/duitku/lab/Parser.java
+src/main/java/id/duitku/lab/CardRules.java
